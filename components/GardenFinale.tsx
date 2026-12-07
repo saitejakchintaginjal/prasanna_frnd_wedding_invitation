@@ -75,7 +75,7 @@ export default function GardenFinale() {
         <footer className="mt-u44 text-center">
           <p className="flex items-center justify-center gap-u6 whitespace-nowrap pt-u4 font-script text-u42 leading-[1.5]">
             <span className="gold-text px-u4 pt-u8"><CapName>{wedding.groom}</CapName></span>
-            <span className="text-[.7em] text-ruby drop-shadow-[0_2px_4px_rgba(179,18,46,.35)]" aria-label="and">♥</span>
+            <span className="text-[.7em] text-ruby drop-shadow-[0_2px_4px_rgba(198,40,40,.35)]" aria-label="and">♥</span>
             <span className="gold-text px-u4 pt-u8"><CapName>{wedding.bride}</CapName></span>
           </p>
           <p className="mt-u6 text-u12 font-medium uppercase tracking-[.3em] text-maroon">With love, always</p>

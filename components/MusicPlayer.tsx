@@ -148,7 +148,7 @@ export default function MusicPlayer() {
           type="button"
           onClick={() => (playing ? pause() : play())}
           aria-label={playing ? "Mute the music" : "Play the music"}
-          className="fixed bottom-4 right-4 z-[45] flex h-11 w-11 items-center justify-center rounded-full border border-gold-dark/60 bg-ivory/90 text-maroon shadow-[0_4px_14px_rgba(90,30,20,.35)] backdrop-blur"
+          className="fixed bottom-4 right-4 z-[45] flex h-11 w-11 items-center justify-center rounded-full border border-gold-dark/60 bg-ivory/90 text-maroon shadow-[0_4px_14px_rgba(31,42,77,.35)] backdrop-blur"
         >
           {playing ? (
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>

@@ -8,62 +8,32 @@ import Slide from "./Slide";
 import { SectionTitle } from "./Reveal";
 import { photos, wedding } from "@/lib/config";
 
-// Bells are cut out of the illustration (see public/bells) and swung from the point they hang. x/y/w/h/px/py are in the
-// illustration's own pixels (765 x 1024); px/py is the pivot inside each bell sprite.
-const BELLS = [
-  { id: "a", x: 50, y: 170, w: 48, h: 86, px: 28, py: 2, amp: 5.5, dur: 3.6, delay: 0 },
-  { id: "b", x: 98, y: 262, w: 48, h: 52, px: 24, py: 4, amp: 8, dur: 2.7, delay: 0.4 },
-  { id: "c", x: 594, y: 266, w: 49, h: 56, px: 24, py: 4, amp: 8, dur: 3.1, delay: 0.9 },
-  { id: "d", x: 646, y: 160, w: 44, h: 98, px: 21, py: 2, amp: 5.5, dur: 3.9, delay: 0.2 },
-];
-
-/** Slide 1: sacred symbols, the prayer lines and the temple illustration with the names. */
+/** Slide 1: the invocation line and the hero picture with the names. */
 function Hero() {
   const name = "font-script text-maroon-deep drop-shadow-[0_0_10px_rgba(255,247,234,.9)]";
   // the picture dissolves into the ivory slide on all four sides, so it never ends in a hard edge on a wide screen
   const fadeV = "linear-gradient(to bottom, transparent 0%, #000 2%, #000 93%, transparent 100%)";
   const fadeH = "linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%)";
   return (
-    <Slide bare frame={false} tone="ivory" top={<Garland />}>
+    <Slide bare frame={false} tone="hero" top={<Garland />}>
       <div className="flex w-full flex-col items-center py-u16 text-center">
-        {/* sacred symbols: transparent cut-out with a soft brown edge so the white Namam shows on ivory */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/symbols.png" alt="Sudarshana Chakra, Namam and Shankha" className="block h-auto w-u187 [filter:drop-shadow(0_0_.6px_#6b4410)_drop-shadow(0_0_.6px_#6b4410)_drop-shadow(0_2px_3px_rgba(90,40,10,.25))]" />
-        <div className="mb-u8 mt-u10 space-y-0.5 px-u16 font-serif text-u13 font-semibold leading-snug tracking-[.06em] text-maroon">
-          <p>|| Shree Venkateshwara Swamy Prasanna ||</p>
-          <p>|| Shree Banashankari Devi Prasanna ||</p>
-          <p>|| Shree Yelumakkala Tayi Prasanna ||</p>
+        <div className="mb-u8 mt-u30 space-y-0.5 px-u16 font-serif text-u13 font-semibold leading-snug tracking-[.06em] text-maroon">
+          <p>|| Shri Gurubasavalingayanamah ||</p>
         </div>
 
-        {/* as wide as the slide allows, but never so tall that the slide overflows the screen (1.338 = the picture's height / width) */}
+        {/* as wide as the slide allows, but never so tall that the slide overflows the screen (1.777 = the picture's height / width) */}
         <div
           className="relative [container-type:inline-size]"
           style={{
-            width: "min(100%, calc((100vh - var(--u) * 205) / 1.338))",
-            WebkitMaskImage: `${fadeV}, ${fadeH}`, maskImage: `${fadeV}, ${fadeH}`,
-            WebkitMaskComposite: "source-in", maskComposite: "intersect",
+            width: "min(100%, calc((100vh - var(--u) * 144) / 1.777))",
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/hero-temple.jpg" alt="SaiKiran and Asha walking hand in hand towards the temple" className="seq-bg block h-auto w-full" />
-          {BELLS.map((b) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={b.id}
-              src={`/bells/${b.id}.png`}
-              alt=""
-              aria-hidden
-              className="bell pointer-events-none absolute"
-              style={{
-                left: `${(b.x / 765) * 100}%`, top: `${(b.y / 1024) * 100}%`, width: `${(b.w / 765) * 100}%`,
-                ["--ox" as string]: `${(b.px / b.w) * 100}%`, ["--oy" as string]: `${(b.py / b.h) * 100}%`,
-                ["--a" as string]: `${b.amp}deg`, ["--dur" as string]: `${b.dur}s`, ["--bd" as string]: `${b.delay}s`,
-              }}
-            />
-          ))}
-          {/* names sit in the clear sky between the hanging garlands, above the temple spire; sized from the picture so they stay in place */}
-          <div className="seq-names absolute inset-x-0 top-[24%] flex justify-center">
-            <div className="flex items-baseline justify-center gap-[1.2cqw] whitespace-nowrap text-[6.8cqw] leading-none">
+          <img src="/hero.png" alt="A bride's hennaed hand held in a sacred hand, above a couple seated at their wedding" className="seq-bg block h-auto w-full"
+            style={{ WebkitMaskImage: `${fadeV}, ${fadeH}`, maskImage: `${fadeV}, ${fadeH}`, WebkitMaskComposite: "source-in", maskComposite: "intersect" }} />
+          {/* names sit in the clear white space above the joined hands; sized from the picture so they stay in place */}
+          <div className="seq-names absolute inset-x-0 top-[3%] flex justify-center">
+            <div className="flex items-baseline justify-center gap-[1.2cqw] whitespace-nowrap text-[10cqw] leading-none">
               <CapName className={name}>{wedding.groom}</CapName>
               <FlipWord className="font-script text-[.95em] text-ruby drop-shadow-[0_0_8px_rgba(255,247,234,.95)]" />
               <CapName className={name}>{wedding.bride}</CapName>
@@ -127,7 +97,7 @@ function MeetCouple() {
       <div className="grid w-full grid-cols-2 gap-u12">
         {kids.map((k, i) => (
           <ScrollReveal key={k.name} delay={i * 0.12}>
-            <figure className="tap-lift relative bg-ivory p-u7 pb-u34 shadow-[0_14px_28px_rgba(90,30,20,.3)]" style={{ transform: `rotate(${k.rot}deg)` }}>
+            <figure className="tap-lift relative bg-ivory p-u7 pb-u34 shadow-[0_14px_28px_rgba(31,42,77,.3)]" style={{ transform: `rotate(${k.rot}deg)` }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={k.src} alt={`${k.name} as a child`} className="aspect-[4/5] w-full object-cover" style={{ objectPosition: k.pos }} />
               <figcaption className="absolute inset-x-0 bottom-u4 text-center font-script text-u24 leading-none text-maroon"><CapName>{k.name}</CapName></figcaption>
@@ -153,8 +123,8 @@ function Hearts() {
   const heart = "M50 88C10 60 0 38 0 24 0 10 10 0 24 0 36 0 46 8 50 18 54 8 64 0 76 0 90 0 100 10 100 24 100 38 90 60 50 88Z";
   return (
     <svg viewBox="-6 -6 124 100" aria-hidden className="h-u56 w-auto" fill="none" strokeLinejoin="round">
-      <path d={heart} transform="translate(-4 -2)" stroke="#c9962b" strokeWidth="2.2" fill="rgba(241,217,138,.28)" />
-      <path d={heart} transform="translate(16 4)" stroke="#b3122e" strokeWidth="2.2" fill="rgba(179,18,46,.14)" />
+      <path d={heart} transform="translate(-4 -2)" stroke="#c9a227" strokeWidth="2.2" fill="rgba(241,217,138,.28)" />
+      <path d={heart} transform="translate(16 4)" stroke="#c62828" strokeWidth="2.2" fill="rgba(198,40,40,.14)" />
     </svg>
   );
 }
@@ -181,7 +151,7 @@ function Promise() {
         {portraits.map((p, i) => (
           <ScrollReveal key={p.role} delay={i * 0.12}>
             <figure className="tap-lift text-center">
-              <div className="ornate-frame aspect-[3/4] overflow-hidden rounded-t-[999px] shadow-[0_14px_30px_rgba(90,30,20,.3)]">
+              <div className="ornate-frame aspect-[3/4] overflow-hidden rounded-t-[999px] shadow-[0_14px_30px_rgba(31,42,77,.3)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.src} alt={p.name} className="h-full w-full object-cover" style={{ objectPosition: p.pos }} />
               </div>
@@ -203,16 +173,16 @@ function Moments() {
     <Slide tone="ivory">
       <SectionTitle eyebrow="Captured with love" title="Moments Together" />
       <ScrollReveal>
-        <div className="ornate-frame tap-lift aspect-[2/3] w-u210 overflow-hidden rounded-t-[999px] bg-night shadow-[0_18px_40px_rgba(90,30,20,.35)]">
+        <div className="ornate-frame tap-lift aspect-[2/3] w-u210 overflow-hidden rounded-t-[999px] bg-night shadow-[0_18px_40px_rgba(31,42,77,.35)]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/couple.png" alt="SaiKiran and Asha" className="h-full w-full object-cover object-[50%_50%] [filter:brightness(1.22)_contrast(.96)_saturate(1.08)]" />
+          <img src="/couple.png" alt={`${wedding.groom} and ${wedding.bride}`} className="h-full w-full object-cover object-[50%_50%] [filter:brightness(1.04)_saturate(1.04)]" />
         </div>
       </ScrollReveal>
-      <div className="-mt-u30 flex w-full justify-between px-u4">
+      <div className={`-mt-u30 flex w-full px-u4 ${photos.length > 1 ? "justify-between" : "justify-center"}`}>
         {photos.map((ph, i) => (
           <ScrollReveal key={ph.src} delay={0.15 + i * 0.12}>
             <figure
-              className="relative w-u158 bg-ivory p-u6 pb-u12 shadow-[0_14px_28px_rgba(90,30,20,.32)] transition-transform duration-300 [transform:rotate(var(--r))] active:[transform:rotate(0deg)_scale(1.03)]"
+              className="relative w-u158 bg-ivory p-u6 pb-u12 shadow-[0_14px_28px_rgba(31,42,77,.32)] transition-transform duration-300 [transform:rotate(var(--r))] active:[transform:rotate(0deg)_scale(1.03)]"
               style={{ ["--r" as string]: `${i % 2 ? 3 : -3}deg` }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}

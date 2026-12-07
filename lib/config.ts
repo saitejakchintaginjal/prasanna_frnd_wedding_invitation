@@ -1,36 +1,36 @@
 // Edit this file to personalise the invitation.
 export const wedding = {
-  groom: "SaiKiran",
-  bride: "Asha",
+  groom: "Santosh",
+  bride: "Meghana",
   groomParents: [
-    "Late. Sri Keshav N Chintaginjal",
-    "Smt. Krishnaveni K Chintaginjal",
+    "Shri. Jayprakash Mudgal",
+    "Smt. Jaylaxmi Mudgal",
   ], // one entry per line
-  brideParents: ["Sri. RamMohan Butta", "Smt. Laxmi Butta"], // one entry per line
+  brideParents: ["Sri. Raju Kallappa Padaguri", "Smt. Shobha Raju Padaguri"], // one entry per line
   // ISO local time of the wedding muhurtam
-  date: "2026-11-26T09:41:00",
-  venue: "Shri Venkataramana Temple",
-  address: "Shri Kshetra Manjuguni, Sirsi",
-  mapsQuery: "Shri Venkataramana Temple, Manjuguni, Sirsi",
+  date: "2026-12-18T12:35:00",
+  venue: "Shri Channabasav Swami Kalyan Mantapa",
+  address: "Gangavati, Dist. Koppal",
+  mapsQuery: "Shri Channabasav Swami Kalyan Mantapa, Gangavati, Koppal",
 };
 
 export const events = [
   {
     name: "Wedding",
-    date: "26 November 2026",
-    time: "9:41 AM",
-    timeLabel: "Muhurtam · 9:41 AM",
-    venue: "Shri Venkataramana Temple, Shri Kshetra Manjuguni, Sirsi",
+    date: "18 December 2026",
+    time: "12:35 PM",
+    timeLabel: "Muhurtam · 12:35 PM",
+    venue: "Shri Channabasav Swami Kalyan Mantapa, Gangavati, Dist. Koppal",
     note: "",
     featured: true,
   },
   {
     name: "Reception",
-    date: "28 November 2026",
-    time: "12:00 PM",
-    timeLabel: "12:00 PM onwards",
-    venue: "SSK Function Hall, Chennapet, Hubli",
-    note: "",
+    date: "20 December 2026",
+    time: "10:30 AM",
+    timeLabel: "10:30 AM – 11:30 AM",
+    venue: "Shri Sindhi Sanskrutika Bhavan, Vinayak Nagar, Hindalga Road, Belagavi",
+    note: "Pujya Shri Mahaswamiji's Basava Anubhava Discourse · Lunch from 12:00 noon",
   },
 ];
 
@@ -38,23 +38,17 @@ export const events = [
 export const venues = [
   {
     event: "Wedding",
-    name: "Shri Venkataramana Temple",
-    address: "Shri Kshetra Manjuguni, Sirsi",
-    query: "Shri Venkataramana Temple, Manjuguni, Sirsi",
+    name: "Shri Channabasav Swami Kalyan Mantapa",
+    address: "Gangavati, Dist. Koppal",
+    query: "Shri Channabasav Swami Kalyan Mantapa, Gangavati, Koppal",
   },
   {
     event: "Reception",
-    name: "SSK Function Hall",
-    address: "Chennapet, Hubli",
-    query: "SSK Function Hall, Chennapet, Hubli",
+    name: "Shri Sindhi Sanskrutika Bhavan",
+    address: "Vinayak Nagar, Hindalga Road, Belagavi",
+    query: "Sindhi Sanskrutika Bhavan, Vinayak Nagar, Hindalga Road, Belagavi",
   },
 ];
-
 export const photos = [
-  {
-    src: "/photos/moment-1.jpg",
-    caption: "Forehead to forehead",
-    pos: "50% 52%",
-  },
-  { src: "/photos/moment-2.jpg", caption: "Under the palms", pos: "50% 100%" },
+  { src: "/photos/moment-1.jpg", caption: "Side by side", pos: "50% 40%" },
 ]; // add more real photos (jpg/png/webp) in /public/photos

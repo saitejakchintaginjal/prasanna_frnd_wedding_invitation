@@ -34,9 +34,9 @@ const sans = Jost({
 // image address 404s, so the address is fixed here; set NEXT_PUBLIC_SITE_URL to override it (e.g. for a custom domain).
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://saikiran-weds-asha.netlify.app";
-const title = "SaiKiran weds Asha - Wedding Invitation";
+const title = "Santosh Kumar weds Meghana - Wedding Invitation";
 const description =
-  "With the blessings of our elders, we invite you to the wedding of SaiKiran & Asha.";
+  "With the blessings of our elders, we invite you to the wedding of Santosh Kumar & Meghana.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   description,
   openGraph: {
     type: "website",
-    siteName: "SaiKiran weds Asha",
+    siteName: "Santosh Kumar weds Meghana",
     locale: "en_IN",
     title,
     description,

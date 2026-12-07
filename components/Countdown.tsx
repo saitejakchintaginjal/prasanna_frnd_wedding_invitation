@@ -27,7 +27,7 @@ export default function Countdown() {
   return (
     <Slide tone="sand" mandala>
       {/* every size inside the card is in cqw (a share of the card's own width), so the text keeps its place on the picture at any size */}
-      <div className="ornate-frame relative aspect-[765/1024] w-full overflow-hidden rounded-u24 bg-[#c99a5b] shadow-[0_18px_40px_rgba(90,30,20,.35)] [container-type:inline-size]">
+      <div className="ornate-frame relative aspect-[765/1024] w-full overflow-hidden rounded-u24 bg-[#c99a5b] shadow-[0_18px_40px_rgba(31,42,77,.35)] [container-type:inline-size]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/muhurtham.jpg" alt="The couple at the sacred fire in a temple courtyard at sunset" className="absolute inset-0 h-full w-full object-cover" />
 
@@ -53,7 +53,7 @@ export default function Countdown() {
       </div>
       <ScrollReveal className="mt-u22 text-center">
         <p className="font-script text-u30 leading-tight text-gold-dark">At the feet of the Lord</p>
-        <p className="mt-u4 text-u13 uppercase tracking-[.2em] text-maroon/80">&#128205; {wedding.venue}, Sirsi</p>
+        <p className="mt-u4 text-u13 uppercase tracking-[.2em] text-maroon/80">&#128205; {wedding.venue}, Gangavati</p>
       </ScrollReveal>
     </Slide>
   );

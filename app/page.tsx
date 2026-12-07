@@ -8,7 +8,7 @@ import TapPetals from "@/components/TapPetals";
 
 export default function Page() {
   return (
-    <main className="min-h-screen bg-[#ead9b8]">
+    <main className="min-h-screen bg-[#e6e9f2]">
       <Gate />
       <TapPetals />
       <MusicPlayer />

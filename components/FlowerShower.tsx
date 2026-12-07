@@ -69,7 +69,7 @@ export default function FlowerShower() {
         ctx.save();
         ctx.globalAlpha = 0.95 * fadeIn * (0.82 + 0.18 * turn);
         ctx.translate(b.x, b.y); ctx.rotate(b.rot); ctx.scale(Math.max(0.28, turn), 1);
-        ctx.shadowColor = "rgba(90,30,20,.3)"; ctx.shadowBlur = 3; ctx.shadowOffsetY = 1;
+        ctx.shadowColor = "rgba(31,42,77,.3)"; ctx.shadowBlur = 3; ctx.shadowOffsetY = 1;
         ctx.drawImage(b.img, -b.s / 2, -b.s / 2, b.s, b.s);
         ctx.restore();
       }

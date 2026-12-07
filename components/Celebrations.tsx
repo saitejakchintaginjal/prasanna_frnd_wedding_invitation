@@ -31,6 +31,7 @@ export default function Celebrations() {
                   <h3 className="gold-text pb-u2 font-script text-u36 leading-[1.2]">{e.name}</h3>
                   {e.timeLabel && <p className="mt-u2 inline-block rounded-full border border-gold-dark/40 px-u12 py-u3 text-u12 uppercase tracking-[.18em] text-gold-dark">{e.timeLabel}</p>}
                   <p className="mt-u10 text-u14 leading-snug text-maroon/90">📍 {e.venue}</p>
+                  {e.note && <p className="mt-u6 text-u13 italic leading-snug text-maroon/80">{e.note}</p>}
                 </div>
               </article>
             </ScrollReveal>

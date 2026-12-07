@@ -99,7 +99,7 @@ function marigold(seed: number): Sprite {
 }
 
 /** Rose seen from above: rings of broad, cupped petals around a tight spiral centre. */
-function rose(seed: number, hue: number, light: number): Sprite {
+export function rose(seed: number, hue: number, light: number): Sprite {
   const r = seeded(seed), { canvas, ctx } = blank();
   ctx.translate(S / 2, S / 2);
   const layers = [
@@ -133,7 +133,7 @@ function rose(seed: number, hue: number, light: number): Sprite {
 }
 
 /** Jasmine: a small star of slender white petals with a pale yellow-green throat. */
-function jasmine(seed: number): Sprite {
+export function jasmine(seed: number): Sprite {
   const r = seeded(seed), { canvas, ctx } = blank();
   ctx.translate(S / 2, S / 2);
   const rings = [{ n: 5, len: 0.48, wid: 0.27, off: 0 }, { n: 5, len: 0.4, wid: 0.25, off: Math.PI / 5 }];
@@ -163,7 +163,7 @@ function loosePetal(seed: number, base: HSL, rim: HSL, len: number, wid: number,
   return { canvas, kind: "petal" };
 }
 
-function leaf(seed: number, hue: number): Sprite {
+export function leaf(seed: number, hue: number): Sprite {
   const r = seeded(seed), { canvas, ctx } = blank();
   const len = (0.74 + r() * 0.1) * S;
   ctx.translate(S / 2, S / 2 + len * 0.5);

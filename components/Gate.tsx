@@ -5,7 +5,7 @@ import { wedding } from "@/lib/config";
 
 type Phase = "closed" | "card" | "open";
 
-/** After the doors open, the camera pushes forward and the toran sweeps past it (see .camera-in and .curtain-pass in
+/** After the doors open, the camera pushes forward through the doorway straight onto the invitation (see .camera-in in
  *  globals.css). The gate is removed once that has finished, which is also the moment auto-scrolling may begin. */
 const GATE_DONE_AT = 7000;
 
@@ -39,7 +39,7 @@ export default function Gate() {
   const ease = "ease-[cubic-bezier(.65,.05,.25,1)]";
 
   // The artwork covers the whole screen (edges may be trimmed on narrow phones). It is built in layers, back to front: the two
-  // golden door halves, then the fixed burgundy wall with the Ganesha emblem and a doorway cut out of it. Only the doors move.
+  // wooden door halves, then the fixed dark-brown wood wall with the Ganesha emblem and a doorway cut out of it. Only the doors move.
   // Positions are percentages of the 800 x 1490 picture.
   const ART_W = "max(100cqw, 53.69cqh)";
   const leaf = (left: boolean) => (
@@ -62,22 +62,6 @@ export default function Gate() {
   return (
     <div className="pointer-events-none fixed inset-y-0 left-1/2 z-50 w-full max-w-[640px] -translate-x-1/2 overflow-hidden [container-type:size]">
       <div className="absolute inset-0 [perspective:1200px]" style={{ pointerEvents: phase === "closed" ? "auto" : "none" }}>
-        {/* warm light behind the toran, seen through the doorway as the doors open */}
-        <div className={`absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_45%,rgba(255,241,201,.9)_0%,rgba(255,217,143,.7)_42%,rgba(227,160,75,.55)_100%)] ${cardOpen ? "curtain-pass" : ""}`} style={{ transformOrigin: "50% 50%" }} />
-
-        {/* the toran waits behind the doors and is revealed as they open, drifting closer as the camera moves in; its open middle lets the scene show through. Then
-            it grows past the edges of the screen, as if the camera is flying through the archway */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <div className={`absolute inset-0 ${cardOpen ? "toran-approach" : ""}`}>
-          <img
-            src="/toran.webp"
-            alt=""
-            draggable={false}
-            className={`absolute inset-0 h-full w-full object-cover ${cardOpen ? "curtain-pass" : ""}`}
-            style={{ objectPosition: "50% 50%", transformOrigin: "50% 50%" }} /* full height; the middle of the archway is where the camera flies through */
-          />
-        </div>
-
         {/* artwork box: its size matches the picture exactly, so every position below is a percentage of the picture */}
         <div className="absolute left-1/2 top-1/2 aspect-[800/1490] -translate-x-1/2 -translate-y-1/2" style={{ width: ART_W }}>
           <div className={`absolute inset-0 [perspective:1200px] ${cardOpen ? "camera-in" : ""}`}>
@@ -92,9 +76,9 @@ export default function Gate() {
 
           {/* text and lock sit above everything */}
           <div className="absolute inset-0 z-[5]">
-          {/* names in gold, in the burgundy band between the Ganesha emblem and the arch */}
+          {/* names in gold, in the dark-brown band between the Ganesha emblem and the arch */}
           <div className={`absolute inset-x-0 top-[19.2%] text-center transition-opacity duration-500 ${cardOpen ? "opacity-0" : "opacity-100"}`}>
-            <p className="whitespace-nowrap font-serif text-[17px] font-semibold uppercase tracking-[.28em] text-[#f6e3a1] drop-shadow-[0_1px_3px_rgba(0,0,0,.7)]">
+            <p className="whitespace-nowrap font-serif text-[18px] font-bold uppercase tracking-[.26em] text-[#f6e3a1] drop-shadow-[0_1px_3px_rgba(0,0,0,.8)]">
               {wedding.groom} <span className="mx-1 text-[#e8c872]">&amp;</span> {wedding.bride}
             </p>
           </div>
@@ -109,13 +93,13 @@ export default function Gate() {
               style={{ opacity: cardOpen ? 0 : 1 }}
             >
               {/* a finger that keeps tapping */}
-              <svg viewBox="0 0 24 24" aria-hidden className="tap-bob mb-1.5 h-14 w-14 drop-shadow-[0_2px_3px_rgba(0,0,0,.7)]" fill="#fff1c4" stroke="#5a1020" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round">
+              <svg viewBox="0 0 24 24" aria-hidden className="tap-bob mb-1.5 h-14 w-14 drop-shadow-[0_2px_3px_rgba(0,0,0,.7)]" fill="#fff1c4" stroke="#3d180a" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M9.5 3.2a1.7 1.7 0 0 1 3.4 0v6.3h.4a1.8 1.8 0 0 1 2.3 1 1.8 1.8 0 0 1 2.4.9 1.8 1.8 0 0 1 2.2 1.7v3.2c0 3.6-2.5 6.4-6 6.4h-1.6c-2.2 0-3.7-.8-4.9-2.1l-3.3-3.5a1.7 1.7 0 0 1 2.4-2.4l1.8 1.5z" />
               </svg>
               <span className="relative">
                 <span className="tap-ring absolute inset-0 rounded-full border-2 border-[#f1d98a]" />
                 <span className="tap-ring absolute inset-0 rounded-full border-2 border-[#f1d98a]" style={{ animationDelay: "1.1s" }} />
-                <span className="tap-glow relative flex items-center gap-3 rounded-full border-2 border-[#f1d98a] bg-[linear-gradient(180deg,#7d1a30,#4a0c1c_55%,#2f0711)] px-6 py-3 shadow-[inset_0_0_0_3px_rgba(58,10,20,.9),inset_0_0_0_4px_rgba(241,217,138,.55)]">
+                <span className="tap-glow relative flex items-center gap-3 rounded-full border-2 border-[#f1d98a] bg-[linear-gradient(180deg,#7a3b1b,#4c2210_55%,#2d1207)] px-6 py-3 shadow-[inset_0_0_0_3px_rgba(38,14,5,.9),inset_0_0_0_4px_rgba(241,217,138,.55)]">
                   <span aria-hidden className="text-[11px] text-[#f1d98a]">&#10022;</span>
                   <span className="whitespace-nowrap font-serif text-[16px] font-bold uppercase tracking-[.3em] text-[#fff3cf] [text-shadow:0_1px_2px_rgba(0,0,0,.8),0_0_10px_rgba(241,217,138,.55)]">Tap to open</span>
                   <span aria-hidden className="text-[11px] text-[#f1d98a]">&#10022;</span>

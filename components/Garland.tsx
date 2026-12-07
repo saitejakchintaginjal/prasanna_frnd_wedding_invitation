@@ -1,66 +1,91 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { jasmine, leaf, rose, type Sprite } from "./flowerSprites";
+
 /**
- * A hand-strung marigold garland for the top of the first screen: a swag of orange and yellow flowers with mango leaves,
- * and three tassels of flowers that sway. Every flower is drawn from layered petals so it reads as a real bloom.
+ * A jasmine-and-rose toran, painted on a canvas from the same shaded flower artwork as the falling flowers: thick strings of
+ * jasmine blooms packed along each swag, roses over mango leaves at the ties, and short jasmine drops ending in a rosebud.
+ *   - "hero"  : the large garland at the top of the first screen
+ *   - "slide" : the slim, shallow one at the top of every other slide (so it never covers a heading)
  */
-const W = 390;
-const pt = (t: number, y0: number, sag: number) => {
-  // quadratic curve from the left edge to the right edge, sagging in the middle
-  const x = W * t;
-  const y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * (y0 + sag * 2) + t * t * y0;
-  return { x, y };
+const LOOK = {
+  hero: { w: 390, h: 78, ties: [0, 130, 260, 390], top: 11, sag: 23, bloom: 11.5, rows: 3, tieRose: 27, midRose: 21, leaf: 32, drop: 46, dropRose: 16 },
+  slide: { w: 362, h: 34, ties: [9, 77.8, 146.6, 215.4, 284.2, 353], top: 9, sag: 7, bloom: 7.8, rows: 2, tieRose: 17, midRose: 0, leaf: 17, drop: 11, dropRose: 9 },
 };
+const SCALE = 3; // canvas pixels per design unit, so it stays sharp on phone screens
 
-export function Bloom({ id, outer, inner }: { id: string; outer: string; inner: string }) {
-  return (
-    <g id={id}>
-      {Array.from({ length: 12 }, (_, i) => <ellipse key={`o${i}`} cx="0" cy="-5.2" rx="3.4" ry="5.6" fill={outer} stroke="rgba(120,50,0,.35)" strokeWidth=".35" transform={`rotate(${i * 30})`} />)}
-      {Array.from({ length: 9 }, (_, i) => <ellipse key={`i${i}`} cx="0" cy="-3.1" rx="2.4" ry="3.6" fill={inner} stroke="rgba(120,50,0,.3)" strokeWidth=".3" transform={`rotate(${i * 40 + 15})`} />)}
-      <circle r="1.7" fill="#7a3a00" opacity=".75" />
-    </g>
-  );
-}
+let art: { jasmine: Sprite[]; rose: Sprite[]; leaf: Sprite[] } | null = null;
+const flowers = () =>
+  (art ??= { jasmine: [jasmine(3), jasmine(8), jasmine(13)], rose: [rose(5, 352, 40), rose(18, 355, 36), rose(9, 348, 44)], leaf: [leaf(21, 112), leaf(33, 100)] });
 
-function Leaf({ x, y, a }: { x: number; y: number; a: number }) {
-  return <path d="M0 0C3 -4 3 -10 0 -15 -3 -10 -3 -4 0 0Z" fill="url(#gl-leaf)" stroke="#2f5a1e" strokeWidth=".4" transform={`translate(${x} ${y}) rotate(${a})`} />;
-}
+function paint(ctx: CanvasRenderingContext2D, v: (typeof LOOK)["hero"]) {
+  const f = flowers();
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647); // same garland every time
 
-export default function Garland() {
-  const flowers: { x: number; y: number; s: number; k: number }[] = [];
-  const leaves: { x: number; y: number; a: number }[] = [];
-  const N = 30;
-  for (let i = 0; i <= N; i++) {
-    const t = i / N, p = pt(t, 6, 22);
-    flowers.push({ x: p.x, y: p.y + (i % 2 ? 1.5 : 0), s: 1 + ((i * 7) % 5) * 0.04, k: i % 3 === 1 ? 1 : 0 });
-    if (i < N) {
-      const q = pt((i + 0.5) / N, 6, 22);
-      leaves.push({ x: q.x, y: q.y + 3, a: 180 + (i % 2 ? 24 : -24) });
+  const place = (s: Sprite, x: number, y: number, size: number, turn = rnd() * Math.PI * 2, shadow = 0.34) => {
+    ctx.save();
+    ctx.shadowColor = `rgba(55,45,10,${shadow})`;
+    ctx.shadowBlur = size * 0.22 * SCALE;
+    ctx.shadowOffsetY = size * 0.1 * SCALE;
+    ctx.translate(x, y);
+    ctx.rotate(turn);
+    ctx.drawImage(s.canvas, -size / 2, -size / 2, size, size);
+    ctx.restore();
+  };
+  const pick = (list: Sprite[]) => list[Math.floor(rnd() * list.length)];
+  // a leaf hanging from (x, y), tilted by `deg` from straight down
+  const hangLeaf = (x: number, y: number, deg: number, size: number) => {
+    const a = (deg * Math.PI) / 180;
+    place(pick(f.leaf), x - Math.sin(a) * size * 0.38, y + Math.cos(a) * size * 0.38, size, Math.PI + a);
+  };
+
+  ctx.scale(SCALE, SCALE);
+  const swags = v.ties.slice(1).map((x1, i) => [v.ties[i], x1]);
+
+  for (const x of v.ties) for (const deg of [-52, 0, 52]) hangLeaf(x, v.top, deg, v.leaf);
+
+  // the jasmine strings: several rows of overlapping blooms around the curve of each swag
+  for (const [x0, x1] of swags) {
+    const n = Math.ceil((x1 - x0) / (v.bloom * 0.34));
+    for (let i = 0; i <= n; i++) {
+      const t = i / n;
+      for (let r = 0; r < v.rows; r++) {
+        const off = (r - (v.rows - 1) / 2) * v.bloom * 0.4;
+        place(pick(f.jasmine), x0 + (x1 - x0) * t + (rnd() - 0.5) * 2, v.top + 4 * v.sag * t * (1 - t) + off + (rnd() - 0.5) * 1.6, v.bloom * (0.85 + rnd() * 0.3));
+      }
+    }
+    if (v.midRose) {
+      const x = (x0 + x1) / 2;
+      hangLeaf(x, v.top + v.sag, -70, v.leaf * 0.6);
+      hangLeaf(x, v.top + v.sag, 70, v.leaf * 0.6);
+      place(pick(f.rose), x, v.top + v.sag, v.midRose, undefined, 0.45);
     }
   }
-  const tassels = [{ t: 0.2, n: 2, d: 0 }, { t: 0.5, n: 3, d: 0.7 }, { t: 0.8, n: 2, d: 0.35 }];
-  return (
-    <svg viewBox={`0 0 ${W} 74`} aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-0 h-auto w-full" fill="none">
-      <defs>
-        <radialGradient id="gl-or" cx="50%" cy="50%" r="55%"><stop offset="0" stopColor="#ffb21a" /><stop offset="1" stopColor="#e8620c" /></radialGradient>
-        <radialGradient id="gl-ye" cx="50%" cy="50%" r="55%"><stop offset="0" stopColor="#ffe26a" /><stop offset="1" stopColor="#f2a30f" /></radialGradient>
-        <radialGradient id="gl-or2" cx="50%" cy="50%" r="55%"><stop offset="0" stopColor="#ffc43a" /><stop offset="1" stopColor="#ef7a14" /></radialGradient>
-        <radialGradient id="gl-ye2" cx="50%" cy="50%" r="55%"><stop offset="0" stopColor="#fff09a" /><stop offset="1" stopColor="#f8bf2c" /></radialGradient>
-        <linearGradient id="gl-leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5f9a35" /><stop offset="1" stopColor="#2f6a22" /></linearGradient>
-        <Bloom id="gl-b-or" outer="url(#gl-or)" inner="url(#gl-or2)" />
-        <Bloom id="gl-b-ye" outer="url(#gl-ye)" inner="url(#gl-ye2)" />
-      </defs>
-      <path d={`M0 6Q${W / 2} ${6 + 44} ${W} 6`} stroke="#8a5a1a" strokeWidth=".8" />
-      {leaves.map((l, i) => <Leaf key={i} {...l} />)}
-      {flowers.map((f, i) => <use key={i} href={f.k ? "#gl-b-ye" : "#gl-b-or"} transform={`translate(${f.x} ${f.y}) scale(${f.s})`} />)}
-      {tassels.map((s, i) => {
-        const p = pt(s.t, 6, 22);
-        return (
-          <g key={i} className="orn-sway-g" style={{ animationDelay: `${s.d}s` }}>
-            <line x1={p.x} y1={p.y} x2={p.x} y2={p.y + 6 + s.n * 7} stroke="#8a5a1a" strokeWidth=".8" />
-            {Array.from({ length: s.n }, (_, k) => <use key={k} href={(k + i) % 2 ? "#gl-b-ye" : "#gl-b-or"} transform={`translate(${p.x} ${p.y + 12 + k * 7.5}) scale(${0.85 - k * 0.04})`} />)}
-            <path d={`M${p.x} ${p.y + 12 + s.n * 7.5 - 2}c-2 2-2 5 0 7 2-2 2-5 0-7z`} fill="#c9962b" />
-          </g>
-        );
-      })}
-    </svg>
-  );
+
+  // drops under the inner ties: a short jasmine string finished with a rosebud
+  for (const x of v.ties.slice(1, -1)) {
+    for (let y = v.top + v.bloom * 0.6; y < v.drop + v.top - v.dropRose * 0.3; y += v.bloom * 0.34) {
+      place(pick(f.jasmine), x + (rnd() - 0.5) * 2, y, v.bloom * (0.8 + rnd() * 0.2));
+    }
+    place(pick(f.rose), x, v.top + v.drop - v.dropRose * 0.15, v.dropRose, undefined, 0.45);
+  }
+
+  for (const x of v.ties) place(pick(f.rose), x, v.top, v.tieRose, undefined, 0.5);
+}
+
+export default function Garland({ variant = "hero", className = "inset-x-0 top-0 w-full" }: { variant?: keyof typeof LOOK; className?: string }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const v = LOOK[variant];
+
+  useEffect(() => {
+    const ctx = ref.current?.getContext("2d");
+    if (!ctx) return;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, v.w * SCALE, v.h * SCALE);
+    paint(ctx, v);
+  }, [v]);
+
+  return <canvas ref={ref} width={v.w * SCALE} height={v.h * SCALE} aria-hidden className={`pointer-events-none absolute z-0 h-auto ${className}`} />;
 }

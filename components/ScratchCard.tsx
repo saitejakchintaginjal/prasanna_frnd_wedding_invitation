@@ -190,7 +190,7 @@ export default function ScratchCard() {
 
       {/* every size inside the heart is in cqw (a share of the heart's own width), so it looks the same at any screen size */}
       <div
-        className="relative w-u280 origin-top transition-[transform,margin] duration-[1100ms] ease-[cubic-bezier(.34,1.45,.5,1)] [container-type:inline-size] [filter:drop-shadow(0_14px_16px_rgba(90,30,20,.35))]"
+        className="relative w-u280 origin-top transition-[transform,margin] duration-[1100ms] ease-[cubic-bezier(.34,1.45,.5,1)] [container-type:inline-size] [filter:drop-shadow(0_14px_16px_rgba(31,42,77,.35))]"
         style={{ transform: done ? "scale(1.3)" : "none", marginBottom: done ? "calc(var(--u) * 78)" : 0 }}
       >
         {done && SPARKLES.map((p, i) => (
