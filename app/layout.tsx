@@ -30,10 +30,13 @@ const sans = Jost({
 
 // The picture/title/description WhatsApp, Facebook and others show when the link is shared. The cover picture comes from
 // app/opengraph-image.jpg and app/twitter-image.jpg. metadataBase makes its address absolute, so it must be the address
-// people actually share. Netlify's own URL variable points at a different site name (saikiranashaweddinginvitation), whose
-// image address 404s, so the address is fixed here; set NEXT_PUBLIC_SITE_URL to override it (e.g. for a custom domain).
+// people actually share: Netlify (URL) and Vercel provide it at build time. Set NEXT_PUBLIC_SITE_URL to override it
+// (e.g. for a custom domain).
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://saikiran-weds-asha.netlify.app";
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  process.env.URL ??
+  (vercelHost ? `https://${vercelHost}` : "http://localhost:3000");
 const title = "Santosh Kumar weds Meghana - Wedding Invitation";
 const description =
   "With the blessings of our elders, we invite you to the wedding of Santosh Kumar & Meghana.";
