@@ -35,6 +35,7 @@ const sans = Jost({
 const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.NODE_ENV === "production" ? "https://santosh-meghana-wedding-invitation.vercel.app" : undefined) ??
   process.env.URL ??
   (vercelHost ? `https://${vercelHost}` : "http://localhost:3000");
 const title = "Santosh Kumar weds Meghana - Wedding Invitation";
