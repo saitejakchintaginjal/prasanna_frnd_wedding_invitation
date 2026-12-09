@@ -66,7 +66,7 @@ const blank = () => {
 };
 
 /** Marigold (genda): a dense pom-pom of many ruffled petals, in rings that get smaller and brighter toward the middle. */
-function marigold(seed: number): Sprite {
+export function marigold(seed: number): Sprite {
   const r = seeded(seed), { canvas, ctx } = blank();
   const hue = 20 + r() * 14;                               // from deep orange to golden orange
   ctx.translate(S / 2, S / 2);

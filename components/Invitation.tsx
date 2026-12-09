@@ -18,14 +18,16 @@ function Hero() {
     <Slide bare frame={false} tone="hero" top={<Garland />}>
       <div className="flex w-full flex-col items-center py-u16 text-center">
         <div className="mb-u8 mt-u30 space-y-0.5 px-u16 font-serif text-u13 font-semibold leading-snug tracking-[.06em] text-maroon">
-          <p>|| Shri Gurubasavalingayanamah ||</p>
+          <p>|| Shree Ganeshaya Namah ||</p>
+          <p>|| Shree Sugureshwara Prasanna ||</p>
+          <p>|| Shree Gurubasavalingaya Namah ||</p>
         </div>
 
         {/* as wide as the slide allows, but never so tall that the slide overflows the screen (1.777 = the picture's height / width) */}
         <div
           className="relative [container-type:inline-size]"
           style={{
-            width: "min(100%, calc((100vh - var(--u) * 144) / 1.777))",
+            width: "min(100%, calc((100vh - var(--u) * 172) / 1.777))",
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}

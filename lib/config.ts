@@ -16,6 +16,14 @@ export const wedding = {
 
 export const events = [
   {
+    name: "Ring Ceremony",
+    date: "17 December 2026",
+    time: "7:30 PM",
+    timeLabel: "7:30 PM onwards",
+    venue: "Shri Channabasav Swami Kalyan Mantapa, Gangavati, Dist. Koppal",
+    note: "",
+  },
+  {
     name: "Wedding",
     date: "18 December 2026",
     time: "12:35 PM",
@@ -25,7 +33,7 @@ export const events = [
     featured: true,
   },
   {
-    name: "Reception",
+    name: "Reception (Bride's)",
     date: "20 December 2026",
     time: "10:30 AM",
     timeLabel: "10:30 AM – 11:30 AM",
@@ -37,13 +45,13 @@ export const events = [
 // One map card per venue (the query is what Google Maps searches for)
 export const venues = [
   {
-    event: "Wedding",
+    event: "Ring Ceremony & Wedding",
     name: "Shri Channabasav Swami Kalyan Mantapa",
     address: "Gangavati, Dist. Koppal",
     query: "Shri Channabasav Swami Kalyan Mantapa, Gangavati, Koppal",
   },
   {
-    event: "Reception",
+    event: "Reception (Bride's)",
     name: "Shri Sindhi Sanskrutika Bhavan",
     address: "Vinayak Nagar, Hindalga Road, Belagavi",
     query: "Sindhi Sanskrutika Bhavan, Vinayak Nagar, Hindalga Road, Belagavi",

@@ -64,7 +64,7 @@ export default function GardenFinale() {
       <Slide tone="sand" mandala>
         <SectionTitle eyebrow="Keep it close" title="Save & Share" />
         <div className="glass w-full rounded-u30 p-u28 text-center">
-          <p className="font-serif text-u22 text-maroon-deep">{events.map((e) => e.name).join(" · ")}</p>
+          <p className="font-serif text-u19 leading-snug text-maroon-deep">{events.map((e) => e.name.replace(/ \(.*\)$/, "")).join(" · ")}</p>
           <p className="mt-u8 text-u15 leading-snug text-maroon/80">Tell family and friends, and add the dates to your calendar.</p>
           <div className="mt-u18 flex flex-wrap justify-center gap-u12">
             <a href={calendarHref()} download="wedding.ics" className={`gold-btn ${btn}`}>ADD TO CALENDAR</a>
